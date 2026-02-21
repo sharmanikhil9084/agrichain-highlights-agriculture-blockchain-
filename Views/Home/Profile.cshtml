@@ -1,0 +1,60 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+
+@{
+    var loginId = @HttpContextAccessor.HttpContext.Session.GetString("LoginId");
+    var mobileNumber = @HttpContextAccessor.HttpContext.Session.GetString("Mobile");
+    var roleName = @HttpContextAccessor.HttpContext.Session.GetString("RoleName");
+    var passwordHash = @HttpContextAccessor.HttpContext.Session.GetString("Password");
+}
+<div class="accountbg">
+    <div class="content-center">
+        <div class="content-desc-center">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-5 col-md-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <h3 class="text-center mt-0 m-b-15" style="color: #4CAF50;">Profile Details</h3>
+                                <div class="p-2">
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-md-4">Login Id</label>
+                                        <div class="col-md-8">
+                                            <input class="form-control" type="text" disabled readonly value="@loginId">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-md-4">Role Name</label>
+                                        <div class="col-md-8">
+                                            <input class="form-control" type="text" disabled readonly value="@roleName">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-md-4">Password</label>
+                                        <div class="col-md-8">
+                                            <input class="form-control required" type="password" required="" value="@passwordHash" id="txtPassword">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row align-items-center">
+                                        <label class="col-md-4">Mobile</label>
+                                        <div class="col-md-8">
+                                            <input class="form-control required" type="text" maxlength="10" value="@mobileNumber" id="txtMobile">
+                                        </div>
+                                    </div>
+                                    <div class="form-group text-center row mt-3">
+                                        <div class="col-12">
+                                            <button class="btn btn-primary btn-block waves-effect waves-light" id="btnUpdateDetails" type="submit">Update Details</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/js/profile.js?v=@DateTime.Now"></script>

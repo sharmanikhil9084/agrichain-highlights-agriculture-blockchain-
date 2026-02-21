@@ -1,0 +1,87 @@
+﻿@model List<Roles>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="/assets/css/style.css" rel="stylesheet" type="text/css">
+
+    <style>
+        .accountbg {
+            background: url('/assets/images/A_futuristic_farm_landscape_with_lush_green_fields.png') no-repeat center center;
+            background-size: cover;
+            height: 100vh;
+            width: 100%;
+            position: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end; /* Aligns login form to the extreme right */
+        }
+
+        .login-container {
+            max-width: 400px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            position: absolute;
+            right: -170%; /* Moves it beyond the right side */
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .login-title {
+            font-size: larger;
+            color: #4CAF50;
+            text-align: center;
+        }
+
+        .login-btn {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="pb-0">
+    <div class="accountbg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5 col-md-8">
+                    <div class="card login-container">
+                        <div class="card-body">
+                            <h3 class="login-title">
+                                Blockchain-Based Organic Product Authentication System
+                            </h3>
+                            <div class="p-2" style="text-align: center;">
+                                <div class="form-group">
+                                    <input class="form-control required" type="text" required="" id="txtUserId" placeholder="UserId">
+                                </div>
+                                <div class="form-group">
+                                    <input class="form-control required" type="password" required="" id="txtPassword" placeholder="Password">
+                                </div>
+                                <div class="form-group">
+                                    <select class="form-control required" id="ddlRoleId">
+                                        <option value="">Login As</option>
+                                        @foreach (var item in Model)
+                                        {
+                                            <option value="@item.RoleId">@item.RoleName</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="form-group text-center">
+                                    <button class="btn btn-primary login-btn" id="btnLogin" type="submit">Log In</button>
+                                </div>
+                                <span id="loginError"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<script src="/assets/js/jquery.min.js"></script>
+<script src="~/js/login.js?v=@DateTime.Now"></script>

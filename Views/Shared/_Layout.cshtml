@@ -1,0 +1,163 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+
+@{
+    var roleId = @HttpContextAccessor.HttpContext.Session.GetString("RoleId");
+    var roleName = @HttpContextAccessor.HttpContext.Session.GetString("RoleName");
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Fitment Certificate</title>
+    <link rel="stylesheet" href="assets/plugins/morris/morris.css">
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="assets/css/icons.css" rel="stylesheet" type="text/css">
+    <link href="assets/css/style.css" rel="stylesheet" type="text/css">
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+</head>
+<body style="font-family: system-ui!important;">
+    <header id="topnav">
+        <div class="topbar-main">
+            <div class="container-fluid" style="height: 50px;text-align: center;height: 50px;color: lavender;font-size: xx-large;    text-transform: uppercase;">
+                Blockchain-Based Organic Product Authentication System
+            </div><!-- end container -->
+        </div><!-- end topbar-main --><!-- MENU Start -->
+        <div class="navbar-custom">
+            <div class="container-fluid">
+                <div id="navigation">
+                    <!-- Navigation Menu-->
+                    <ul class="navigation-menu">
+                        @if (roleName == "Admin")
+                        {
+                            <li class="has-submenu">
+                                <a href="/users">Users</a>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="/admin-product">Products</a>
+                            </li>
+                        }
+                        else if (roleName == "Farmer")
+                        {
+                            <li class="has-submenu">
+                                <a href="/add-product">Add Product</a>
+                            </li>
+                        }
+                        else if (roleName == "Distributor")
+                        {
+                            <li class="has-submenu">
+                                <a href="/distributor-product">Product</a>
+                            </li>
+                        }
+                        else if (roleName == "Retailer")
+                        {
+                            <li class="has-submenu">
+                                <a href="/retailer-product">Product</a>
+                            </li>
+                        }
+                        else if (roleName == "Consumer")
+                        {
+                            <li class="has-submenu">
+                                <a href="/consumer-product">Product</a>
+                            </li>
+                        }
+                      
+                      
+                        <li class="has-submenu" style="    margin-left: 50%;">
+                            <a href="/profile">Profile</a>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="/logout">Logout</a>
+                        </li>
+                      @*   <li class="has-submenu">
+                            <a href="#"><i class="dripicons-graph-bar"></i>Charts</a>
+                            <ul class="submenu">
+                                <li>
+                                    <a href="charts-morris.html">Morris Chart</a>
+                                </li>
+                                <li>
+                                    <a href="charts-chartist.html">Chartist Chart</a>
+                                </li>
+                                <li>
+                                    <a href="charts-chartjs.html">Chartjs Chart</a>
+                                </li>
+                                <li>
+                                    <a href="charts-flot.html">Flot Chart</a>
+                                </li>
+                                <li>
+                                    <a href="charts-c3.html">C3 Chart</a>
+                                </li>
+                                <li>
+                                    <a href="charts-other.html">Jquery Knob Chart</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="#"><i class="dripicons-copy"></i>Pages</a>
+                            <ul class="submenu megamenu">
+                                <li>
+                                    <ul>
+                                        <li>
+                                            <a href="pages-pricing.html">Pricing</a>
+                                        </li>
+                                        <li>
+                                            <a href="pages-invoice.html">Invoice</a>
+                                        </li>
+                                        <li>
+                                            <a href="pages-timeline.html">Timeline</a>
+                                        </li>
+                                        <li>
+                                            <a href="pages-faqs.html">FAQs</a>
+                                        </li>
+                                        <li>
+                                            <a href="pages-blank.html">Blank Page</a>
+                                        </li>
+                                        <li>
+                                            <a href="pages-login.html">Login</a>
+                                        </li>
+                                        <li>
+                                            <a href="pages-register.html">Register</a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <ul>
+                                        <li>
+                                            <a href="pages-recoverpw.html">Recover Password</a>
+                                        </li>
+                                        <li>
+                                            <a href="pages-lock-screen.html">Lock Screen</a>
+                                        </li>
+                                        <li>
+                                            <a href="pages-404.html">Error 404</a>
+                                        </li>
+                                        <li>
+                                            <a href="pages-500.html">Error 500</a>
+                                        </li>
+                                        <li>
+                                            <a href="pages-maintenance.html">Maintenance</a>
+                                        </li>
+                                        <li>
+                                            <a href="pages-comingsoon.html">Coming Soon</a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li> *@
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+    @RenderBody()
+
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/modernizr.min.js"></script>
+    <script src="assets/js/detect.js"></script>
+    <script src="assets/js/fastclick.js"></script>
+    <script src="assets/js/jquery.slimscroll.js"></script>
+    <script src="assets/js/jquery.blockUI.js"></script>
+    <script src="assets/js/waves.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
